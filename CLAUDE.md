@@ -5,27 +5,51 @@ This file provides guidance for AI assistants (Claude and others) working in thi
 ## Project Overview
 
 **Repository:** `NC-Student-Journey-`
-**Purpose:** A platform tracking and supporting the academic journey of students in North Carolina.
+**Purpose:** A Student Learning Management System (SLMS) that tracks and supports the academic journey of students in North Carolina.
+**Status:** Early-stage — requirements and technical specifications are in place; codebase implementation has not yet begun.
 
-> **Note:** This repository was newly initialized. As the codebase grows, update this file to reflect the actual structure, stack, and conventions in use.
+### Key Documentation
+
+The project's requirements and technical design are captured in two Word documents at the repository root:
+
+| File | Purpose |
+|------|---------|
+| `SLMS_Requirements_Specification-1.docx` | Functional and non-functional requirements for the SLMS |
+| `SLMS_Technical_Addendum.docx` | Technical specifications, architecture decisions, and implementation guidance |
+
+> Before starting any implementation work, read both documents to understand the intended system behavior and constraints.
 
 ---
 
-## Repository Structure
+## Current Repository Structure
 
 ```
 NC-Student-Journey-/
-├── CLAUDE.md          # This file — AI assistant guidance
-├── README.md          # Project overview and setup instructions
-├── .github/
-│   └── workflows/     # CI/CD pipeline definitions
-├── src/               # Primary source code
-├── tests/             # Test suites
-├── docs/              # Documentation
-└── scripts/           # Utility and automation scripts
+├── CLAUDE.md                              # This file — AI assistant guidance
+├── SLMS_Requirements_Specification-1.docx # Project requirements (binary)
+└── SLMS_Technical_Addendum.docx           # Technical specifications (binary)
 ```
 
-> Update this tree as the actual directory structure is established.
+### Planned Structure (to be created as development begins)
+
+```
+NC-Student-Journey-/
+├── CLAUDE.md
+├── README.md                  # Project overview and setup instructions
+├── .env.example               # Environment variable template
+├── .gitignore
+├── .github/
+│   └── workflows/             # CI/CD pipeline definitions
+├── src/                       # Primary source code
+├── tests/
+│   ├── unit/                  # Individual functions/classes in isolation
+│   ├── integration/           # Component interactions
+│   └── e2e/                   # Full user workflows
+├── docs/                      # Additional documentation
+└── scripts/                   # Utility and automation scripts
+```
+
+> Update both trees above as the actual directory structure evolves.
 
 ---
 
@@ -33,11 +57,11 @@ NC-Student-Journey-/
 
 ### Branch Strategy
 
-- **Main branch:** `main` — production-ready code only
+- **Main branch:** `master` — production-ready code only
 - **Feature branches:** `feature/<short-description>`
 - **Bug fixes:** `fix/<short-description>`
 - **AI-assisted branches:** `claude/<task-description>-<session-id>`
-- Never push directly to `main` without a reviewed pull request.
+- Never push directly to `master` without a reviewed pull request.
 
 ### Commit Conventions
 
@@ -68,7 +92,7 @@ docs(api): update endpoint documentation
 
 ### Pull Request Process
 
-1. Create a feature branch from `main`
+1. Create a feature branch from `master`
 2. Implement changes with clear, atomic commits
 3. Ensure all tests pass before opening a PR
 4. Write a descriptive PR title following commit conventions
@@ -190,7 +214,7 @@ As CI is configured, document stages here. Common pattern:
 | Environment | Branch | Purpose |
 |-------------|--------|---------|
 | Development | feature/* | Local development |
-| Staging | main | Pre-production validation |
+| Staging | master | Pre-production validation |
 | Production | _(tagged release)_ | Live system |
 
 ---
@@ -201,12 +225,14 @@ When working in this repository, AI assistants should:
 
 ### Always
 
+- Read the SLMS requirements and technical addendum documents before implementing any feature
 - Read existing code before suggesting modifications
 - Follow the naming conventions documented above
 - Write tests for new functionality
 - Keep changes minimal and focused on the requested task
 - Commit with clear, descriptive messages following Conventional Commits
-- Push to the designated feature branch, never directly to `main`
+- Push to the designated feature branch, never directly to `master`
+- Update this CLAUDE.md whenever the repository structure, stack, or workflows change
 
 ### Never
 
@@ -223,11 +249,13 @@ When working in this repository, AI assistants should:
 - Use parameterized queries for all database operations
 - Never log sensitive data (passwords, tokens, PII)
 - Follow the principle of least privilege for permissions and API keys
+- Student records and academic data are sensitive — treat as PII throughout
 
 ### When Uncertain
 
 - Prefer asking a clarifying question over guessing
-- If requirements are ambiguous, implement the simplest interpretation and note the assumption
+- If requirements are ambiguous, consult `SLMS_Requirements_Specification-1.docx` and `SLMS_Technical_Addendum.docx` first
+- If still unclear, implement the simplest interpretation and note the assumption
 - Flag potential architectural or security concerns before implementing
 
 ---
